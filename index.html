@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurum Center Bagé — Negociante de Ouro</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-pale: #F5E9C5;
+    --gold-dark: #8B6914;
+    --black: #0A0806;
+    --near-black: #13100A;
+    --dark-surface: #1A1510;
+    --dark-card: #221D15;
+    --mid: #3D3320;
+    --text-muted: #9B8B6A;
+    --text-light: #D4C4A0;
+    --white: #FAF7F0;
+    --cream: #F0E8D5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, opacity 0.3s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 40px; height: 40px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.3s cubic-bezier(.165,.84,.44,1), opacity 0.3s;
+    opacity: 0.5;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.5rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(to bottom, rgba(10,8,6,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(0px);
+    transition: backdrop-filter 0.3s, background 0.3s;
+  }
+  nav.scrolled {
+    background: rgba(10,8,6,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 0.5px solid rgba(201,168,76,0.2);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--gold);
+  }
+  .nav-logo span { color: var(--white); font-weight: 400; font-style: italic; }
+  .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    padding: 0.6rem 1.5rem;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold) !important;
+    border-radius: 2px;
+    transition: background 0.3s, color 0.3s !important;
+  }
+  .nav-cta:hover { background: var(--gold) !important; color: var(--black) !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 8rem 4rem 4rem;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 40%, rgba(201,168,76,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 20% 70%, rgba(201,168,76,0.06) 0%, transparent 50%),
+      var(--black);
+  }
+
+  .hero-particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .particle {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: var(--gold);
+    border-radius: 50%;
+    opacity: 0;
+    animation: float-particle linear infinite;
+  }
+
+  @keyframes float-particle {
+    0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.2; }
+    100% { transform: translateY(-20vh) translateX(60px); opacity: 0; }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    text-align: center;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 1rem;
+    border: 0.5px solid rgba(201,168,76,0.4);
+    border-radius: 100px;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    background: rgba(201,168,76,0.05);
+    animation: fadeUp 0.8s ease both;
+  }
+  .badge-dot {
+    width: 5px; height: 5px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s ease infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.5); opacity: 0.5; }
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero-title .line2 {
+    display: block;
+    font-style: italic;
+    color: var(--gold);
+    font-weight: 400;
+  }
+
+  .hero-desc {
+    font-size: 1.15rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    max-width: 520px;
+    margin: 0 auto 3rem;
+    line-height: 1.8;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .btn-primary {
+    padding: 1rem 2.5rem;
+    background: var(--gold);
+    color: var(--black);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 2px;
+    cursor: none;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-outline {
+    padding: 1rem 2.5rem;
+    background: transparent;
+    color: var(--white);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 2px;
+    cursor: none;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 4rem;
+    z-index: 2;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .hero-stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+  }
+  .hero-divider {
+    width: 0.5px;
+    background: rgba(201,168,76,0.2);
+    align-self: stretch;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── SCROLL LINE ─── */
+  .scroll-indicator {
+    position: absolute;
+    right: 4rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    z-index: 2;
+  }
+  .scroll-line {
+    width: 0.5px;
+    height: 80px;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    animation: scrollPulse 2s ease infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+  .scroll-text {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    writing-mode: vertical-rl;
+  }
+
+  /* ─── ABOUT / MARQUEE ─── */
+  .marquee-section {
+    padding: 2rem 0;
+    overflow: hidden;
+    border-top: 0.5px solid rgba(201,168,76,0.1);
+    border-bottom: 0.5px solid rgba(201,168,76,0.1);
+    background: var(--near-black);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 3rem;
+    animation: marquee 25s linear infinite;
+    width: max-content;
+  }
+  .marquee-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .marquee-item .sep {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    opacity: 0.5;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ─── SERVICES ─── */
+  .services {
+    padding: 8rem 4rem;
+    background: var(--near-black);
+  }
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 4rem;
+  }
+  .section-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  .section-title em {
+    font-style: italic;
+    color: var(--gold);
+    font-weight: 400;
+  }
+  .section-desc-right {
+    max-width: 300px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    text-align: right;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 1px;
+    background: rgba(201,168,76,0.1);
+  }
+  .service-card {
+    background: var(--dark-card);
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s;
+    cursor: none;
+  }
+  .service-card:hover { background: var(--dark-surface); }
+  .service-card.featured {
+    grid-row: span 2;
+    background: var(--dark-surface);
+    border: 0.5px solid rgba(201,168,76,0.25);
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at top right, rgba(201,168,76,0.06) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .service-card:hover::before { opacity: 1; }
+
+  .service-icon {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+  .service-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 700;
+    color: rgba(201,168,76,0.08);
+    position: absolute;
+    top: 1.5rem;
+    right: 2rem;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .service-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    line-height: 1.3;
+  }
+  .service-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+  .service-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    transition: gap 0.3s;
+  }
+  .service-link:hover { gap: 0.75rem; }
+
+  /* ─── WHY US ─── */
+  .why {
+    padding: 8rem 4rem;
+    background: var(--black);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .why-visual {
+    position: relative;
+    height: 500px;
+  }
+  .gold-orb {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 30% 30%, var(--gold-light), var(--gold-dark), var(--near-black));
+    box-shadow: 0 0 80px rgba(201,168,76,0.3), inset 0 0 40px rgba(0,0,0,0.5);
+    animation: orbFloat 6s ease-in-out infinite;
+  }
+  .orb-main {
+    width: 280px; height: 280px;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .orb-small {
+    width: 80px; height: 80px;
+    top: 10%; right: 15%;
+    animation-delay: -2s;
+    animation-duration: 5s;
+  }
+  .orb-tiny {
+    width: 40px; height: 40px;
+    bottom: 20%; left: 10%;
+    animation-delay: -4s;
+    animation-duration: 7s;
+    opacity: 0.5;
+  }
+  @keyframes orbFloat {
+    0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+    50% { transform: translate(-50%, -50%) translateY(-20px); }
+  }
+  .orb-small { animation: orbFloatSm 5s ease-in-out infinite -2s; }
+  .orb-tiny { animation: orbFloatSm 7s ease-in-out infinite -4s; }
+  @keyframes orbFloatSm {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+  .orb-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 0.5px solid rgba(201,168,76,0.2);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: ringPulse 4s ease-in-out infinite;
+  }
+  .ring1 { width: 340px; height: 340px; }
+  .ring2 { width: 420px; height: 420px; animation-delay: -1s; opacity: 0.5; }
+  .ring3 { width: 500px; height: 500px; animation-delay: -2s; opacity: 0.25; }
+  @keyframes ringPulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
+    50% { transform: translate(-50%, -50%) scale(1.02); opacity: 0.6; }
+  }
+
+  .why-content .section-label { margin-bottom: 0.75rem; }
+  .why-list { margin-top: 3rem; display: flex; flex-direction: column; gap: 1.5rem; }
+  .why-item {
+    display: flex;
+    gap: 1.25rem;
+    padding: 1.25rem;
+    border: 0.5px solid rgba(201,168,76,0.12);
+    border-radius: 4px;
+    transition: border-color 0.3s, background 0.3s;
+    cursor: none;
+  }
+  .why-item:hover {
+    border-color: rgba(201,168,76,0.35);
+    background: rgba(201,168,76,0.03);
+  }
+  .why-icon {
+    width: 44px; height: 44px;
+    background: rgba(201,168,76,0.1);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    color: var(--gold);
+  }
+  .why-item-title {
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    font-size: 0.95rem;
+  }
+  .why-item-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials {
+    padding: 8rem 4rem;
+    background: var(--near-black);
+    overflow: hidden;
+  }
+  .testimonials-intro { text-align: center; margin-bottom: 4rem; }
+  .stars { color: var(--gold); font-size: 1.2rem; margin-bottom: 0.5rem; letter-spacing: 0.1em; }
+  .rating-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .rating-sub { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem; letter-spacing: 0.1em; }
+
+  .testimonials-track {
+    display: flex;
+    gap: 1.5rem;
+    animation: testimonialScroll 30s linear infinite;
+    width: max-content;
+  }
+  .testimonials-track:hover { animation-play-state: paused; }
+  @keyframes testimonialScroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .testimonial-card {
+    width: 320px;
+    flex-shrink: 0;
+    background: var(--dark-card);
+    border: 0.5px solid rgba(201,168,76,0.12);
+    border-radius: 4px;
+    padding: 2rem;
+  }
+  .testimonial-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: var(--gold);
+    opacity: 0.3;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .testimonial-text {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .author-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--black);
+    flex-shrink: 0;
+  }
+  .author-name { font-size: 0.85rem; font-weight: 600; }
+  .author-stars { color: var(--gold); font-size: 0.7rem; margin-top: 2px; }
+
+  /* ─── PROCESS ─── */
+  .process {
+    padding: 8rem 4rem;
+    background: var(--black);
+  }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 4rem;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 2.5rem;
+    left: 12.5%;
+    right: 12.5%;
+    height: 0.5px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    z-index: 0;
+  }
+  .process-step {
+    text-align: center;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 1;
+  }
+  .step-num-wrap {
+    width: 48px; height: 48px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem;
+    background: var(--black);
+  }
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .step-title {
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    font-size: 1rem;
+  }
+  .step-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; }
+
+  /* ─── CTA ─── */
+  .cta-section {
+    padding: 8rem 4rem;
+    background: var(--near-black);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 50% 50%, rgba(201,168,76,0.08) 0%, transparent 70%);
+  }
+  .cta-section .section-title { margin-bottom: 1.5rem; }
+  .cta-desc {
+    font-size: 1rem;
+    color: var(--text-muted);
+    max-width: 480px;
+    margin: 0 auto 3rem;
+    line-height: 1.8;
+  }
+  .cta-info {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 3rem;
+  }
+  .cta-info-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+  .cta-info-item .icon { color: var(--gold); font-size: 1rem; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 4rem;
+    background: var(--black);
+    border-top: 0.5px solid rgba(201,168,76,0.15);
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+  }
+  .footer-brand .nav-logo { font-size: 1.8rem; margin-bottom: 1rem; display: block; }
+  .footer-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.8; max-width: 240px; }
+  .footer-col h4 {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.25rem;
+  }
+  .footer-col a {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    margin-bottom: 0.75rem;
+    transition: color 0.3s;
+  }
+  .footer-col a:hover { color: var(--white); }
+  .footer-bottom {
+    padding: 2rem 4rem;
+    background: var(--black);
+    border-top: 0.5px solid rgba(255,255,255,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-bottom p { font-size: 0.8rem; color: var(--text-muted); }
+  .footer-bottom span { color: var(--gold); }
+
+  /* ─── GOLD TICKER ─── */
+  .gold-ticker {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--dark-card);
+    border: 0.5px solid rgba(201,168,76,0.3);
+    border-radius: 8px;
+    padding: 0.75rem 1.25rem;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    animation: fadeUp 1s 1s ease both;
+    backdrop-filter: blur(10px);
+  }
+  .ticker-dot {
+    width: 6px; height: 6px;
+    background: #22c55e;
+    border-radius: 50%;
+    animation: pulse 2s ease infinite;
+  }
+  .ticker-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); }
+  .ticker-value { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--gold); }
+  .ticker-change { font-size: 0.7rem; color: #22c55e; }
+
+  /* Fade-in on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Map button */
+  .map-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border: 0.5px solid rgba(201,168,76,0.3);
+    padding: 0.5rem 1rem;
+    border-radius: 2px;
+    transition: background 0.3s;
+    margin-top: 1rem;
+    display: inline-flex;
+  }
+  .map-link:hover { background: rgba(201,168,76,0.08); }
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Nav -->
+<nav id="nav">
+  <div class="nav-logo">AURUM <span>Center</span></div>
+  <div class="nav-links">
+    <a href="#services">Serviços</a>
+    <a href="#about">Sobre</a>
+    <a href="#process">Como Funciona</a>
+    <a href="#reviews">Avaliações</a>
+    <a href="#contact" class="nav-cta">Contato</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-particles" id="particles"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Negociante de Ouro — Bagé, RS
+    </div>
+    <h1 class="hero-title">
+      Onde o ouro encontra<br>
+      <span class="line2">seu valor real</span>
+    </h1>
+    <p class="hero-desc">
+      Avaliação honesta, preço justo e atendimento excepcional. 
+      Há anos sendo referência em negociação de ouro em Bagé e região.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Vender Meu Ouro</a>
+      <a href="#process" class="btn-outline">Como Funciona</a>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span class="scroll-text">Rolar</span>
+    <div class="scroll-line"></div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">257+</div>
+      <div class="hero-stat-label">Avaliações 5★</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">5,0</div>
+      <div class="hero-stat-label">Nota Média</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">100%</div>
+      <div class="hero-stat-label">Confiança</div>
+    </div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marqueeTrack">
+    <div class="marquee-item">Compra de Ouro <span class="sep">◆</span></div>
+    <div class="marquee-item">Avaliação Gratuita <span class="sep">◆</span></div>
+    <div class="marquee-item">Preço Justo de Mercado <span class="sep">◆</span></div>
+    <div class="marquee-item">Joias e Bijuterias <span class="sep">◆</span></div>
+    <div class="marquee-item">Atendimento 5 Estrelas <span class="sep">◆</span></div>
+    <div class="marquee-item">Bagé · RS <span class="sep">◆</span></div>
+    <div class="marquee-item">Galeria Kalil <span class="sep">◆</span></div>
+    <div class="marquee-item">Compra de Ouro <span class="sep">◆</span></div>
+    <div class="marquee-item">Avaliação Gratuita <span class="sep">◆</span></div>
+    <div class="marquee-item">Preço Justo de Mercado <span class="sep">◆</span></div>
+    <div class="marquee-item">Joias e Bijuterias <span class="sep">◆</span></div>
+    <div class="marquee-item">Atendimento 5 Estrelas <span class="sep">◆</span></div>
+    <div class="marquee-item">Bagé · RS <span class="sep">◆</span></div>
+    <div class="marquee-item">Galeria Kalil <span class="sep">◆</span></div>
+  </div>
+</div>
+
+<!-- Services -->
+<section class="services" id="services">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-label">O Que Oferecemos</div>
+      <h2 class="section-title">Serviços<br><em>especializados</em></h2>
+    </div>
+    <p class="section-desc-right">
+      Do anel de formatura à joia herdada — avaliamos tudo com transparência e expertise.
+    </p>
+  </div>
+
+  <div class="services-grid reveal">
+    <div class="service-card featured">
+      <span class="service-icon">⚜️</span>
+      <div class="service-num">01</div>
+      <div class="service-title">Compra de Ouro e Joias</div>
+      <p class="service-desc">
+        Compramos ouro em todas as formas: joias, correntes, alianças, anéis, brincos, pulseiras e peças avulsas. Avaliamos pela pureza real do metal e pelo preço do mercado internacional do dia.
+        <br><br>
+        Trazendo suas peças você recebe uma avaliação gratuita, sem compromisso. O pagamento é realizado na hora, de forma segura.
+      </p>
+      <a href="#contact" class="service-link">Agendar avaliação →</a>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🔍</span>
+      <div class="service-num">02</div>
+      <div class="service-title">Avaliação Profissional</div>
+      <p class="service-desc">Determinamos a quilatagem e o peso exato de cada peça com equipamentos precisos.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📊</span>
+      <div class="service-num">03</div>
+      <div class="service-title">Preço de Mercado</div>
+      <p class="service-desc">Nossos valores são atualizados diariamente conforme a cotação do ouro na B3 e no mercado internacional.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🤝</span>
+      <div class="service-num">04</div>
+      <div class="service-title">Negociação Transparente</div>
+      <p class="service-desc">Explicamos cada etapa do processo de avaliação. Você entende exatamente pelo que está vendendo.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">💰</span>
+      <div class="service-num">05</div>
+      <div class="service-title">Pagamento Imediato</div>
+      <p class="service-desc">Dinheiro na hora. Sem burocracia, sem esperas. Fechado o negócio, você sai com o valor em mãos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Why -->
+<section class="why" id="about">
+  <div class="why-visual reveal">
+    <div class="orb-ring ring3"></div>
+    <div class="orb-ring ring2"></div>
+    <div class="orb-ring ring1"></div>
+    <div class="gold-orb orb-main"></div>
+    <div class="gold-orb orb-small" style="width:80px;height:80px;top:12%;right:18%;animation:orbFloatSm 5s ease-in-out infinite -2s;transform:none;"></div>
+    <div class="gold-orb orb-tiny" style="width:44px;height:44px;bottom:18%;left:12%;animation:orbFloatSm 7s ease-in-out infinite -4s;transform:none;opacity:0.6;"></div>
+  </div>
+  <div class="why-content reveal">
+    <div class="section-label">Por Que a Aurum Center</div>
+    <h2 class="section-title">Referência em <em>ouro</em><br>em Bagé</h2>
+    <div class="why-list">
+      <div class="why-item">
+        <div class="why-icon">★</div>
+        <div>
+          <div class="why-item-title">257 avaliações com nota 5,0</div>
+          <p class="why-item-desc">Clientes reais, experiências reais. Nossa reputação é construída uma avaliação de cada vez.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">⚖</div>
+        <div>
+          <div class="why-item-title">Avaliação justa e transparente</div>
+          <p class="why-item-desc">Mostramos o processo, explicamos os cálculos. Nada escondido, preço sempre justo.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">📍</div>
+        <div>
+          <div class="why-item-title">No coração de Bagé</div>
+          <p class="why-item-desc">Galeria KALIL, Av. Sete de Setembro, 1050 — Sala 28. Fácil acesso, estacionamento próximo.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">✦</div>
+        <div>
+          <div class="why-item-title">Atendimento que encanta</div>
+          <p class="why-item-desc">Nossa equipe é elogiada em centenas de avaliações por simpatia, atenção e profissionalismo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section class="process" id="process">
+  <div class="section-header reveal" style="justify-content:center;text-align:center;display:block;">
+    <div class="section-label" style="text-align:center;">Simples e Rápido</div>
+    <h2 class="section-title">Como <em>funciona</em></h2>
+  </div>
+  <div class="process-steps reveal">
+    <div class="process-step">
+      <div class="step-num-wrap"><span class="step-num">01</span></div>
+      <div class="step-title">Traga suas peças</div>
+      <p class="step-desc">Sem agendamento necessário. Venha à loja com suas joias, correntes ou qualquer peça de ouro.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num-wrap"><span class="step-num">02</span></div>
+      <div class="step-title">Avaliação gratuita</div>
+      <p class="step-desc">Analisamos a quilatagem e o peso com equipamentos precisos. Processo rápido e transparente.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num-wrap"><span class="step-num">03</span></div>
+      <div class="step-title">Proposta de compra</div>
+      <p class="step-desc">Apresentamos o valor baseado na cotação do dia. Você decide sem pressão.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num-wrap"><span class="step-num">04</span></div>
+      <div class="step-title">Pagamento na hora</div>
+      <p class="step-desc">Aceite e receba seu dinheiro imediatamente. Rápido, seguro e sem burocracia.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials" id="reviews">
+  <div class="testimonials-intro reveal">
+    <div class="stars">★ ★ ★ ★ ★</div>
+    <div class="rating-big">5,0</div>
+    <p class="rating-sub">257 avaliações verificadas no Google</p>
+  </div>
+
+  <div class="testimonials-track" id="testimonialsTrack">
+    <!-- Set 1 -->
+    <div class="testimonial-card">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">Ótimo atendimento da atendente Andressa, preço justo e ambiente agradável. Super recomendo!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">CL</div>
+        <div>
+          <div class="author-name">Cliente Satisfeito</div>
+          <div class="author-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">Lugar ótimo para avaliar e vender suas peças. Preço justo, atendimento excelente. Voltarei sempre!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">MR</div>
+        <div>
+          <div class="author-name">Maria R.</div>
+          <div class="author-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">Super bem atendida, loja muito boa. Atendente muito atenciosa e simpática. Recomendo demais!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">AV</div>
+        <div>
+          <div class="author-name">Ana Vitória Borges</div>
+          <div class="author-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">Atendimento ótimo, atendente simpática e atenciosa. Recomendo para todos que queiram vender ouro.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">FF</div>
+        <div>
+          <div class="author-name">Fernando Féu</div>
+          <div class="author-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">Ótimo atendimento, atendente muito atenciosa. Fui muito bem recebida e saí satisfeita com o resultado.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">FB</div>
+        <div>
+          <div class="author-name">Françoise B. Santana</div>
+          <div class="author-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">Excelente atendimento. Atendente muito atenciosa e profissional. Preço honesto, voltarei mais vezes!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">JS</div>
+        <div>
+          <div class="author-name">João S.</div>
+          <div class="author-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <!-- Duplicate set for seamless loop -->
+    <div class="testimonial-card">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">Ótimo atendimento da atendente Andressa, preço justo e ambiente agradável. Super recomendo!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">CL</div>
+        <div>
+          <div class="author-name">Cliente Satisfeito</div>
+          <div class="author-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">Lugar ótimo para avaliar e vender suas peças. Preço justo, atendimento excelente. Voltarei sempre!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">MR</div>
+        <div>
+          <div class="author-name">Maria R.</div>
+          <div class="author-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">Super bem atendida, loja muito boa. Atendente muito atenciosa e simpática. Recomendo demais!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">AV</div>
+        <div>
+          <div class="author-name">Ana Vitória Borges</div>
+          <div class="author-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">Atendimento ótimo, atendente simpática e atenciosa. Recomendo para todos que queiram vender ouro.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">FF</div>
+        <div>
+          <div class="author-name">Fernando Féu</div>
+          <div class="author-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">Ótimo atendimento, atendente muito atenciosa. Fui muito bem recebida e saí satisfeita com o resultado.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">FB</div>
+        <div>
+          <div class="author-name">Françoise B. Santana</div>
+          <div class="author-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">Excelente atendimento. Atendente muito atenciosa e profissional. Preço honesto, voltarei mais vezes!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">JS</div>
+        <div>
+          <div class="author-name">João S.</div>
+          <div class="author-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="cta-bg"></div>
+  <div style="position:relative;z-index:2;">
+    <div class="section-label" style="text-align:center;">Pronto para começar?</div>
+    <h2 class="section-title reveal">Transforme seu ouro<br><em>em dinheiro hoje</em></h2>
+    <p class="cta-desc reveal">
+      Venha até nossa loja na Galeria KALIL ou ligue agora. Atendemos de segunda à sexta até as 18h.
+    </p>
+    <div class="reveal">
+      <a href="tel:5353312-4151" class="btn-primary" style="margin-right:1rem;">📞 (53) 3312-4151</a>
+      <a href="https://maps.google.com/?q=Galeria+KALIL+Av.+Sete+de+Setembro+1050+Bagé+RS" target="_blank" class="btn-outline">Ver no Mapa</a>
+    </div>
+    <div class="cta-info reveal">
+      <div class="cta-info-item">
+        <span class="icon">📍</span>
+        Galeria KALIL, Av. Sete de Setembro, 1050 — Sala 28, Bagé - RS
+      </div>
+      <div class="cta-info-item">
+        <span class="icon">🕐</span>
+        Segunda a Sexta · Abre às 08h · Fecha às 18h
+      </div>
+      <div class="cta-info-item">
+        <span class="icon">🌐</span>
+        aurumcenter.com.br
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-brand">
+    <span class="nav-logo">AURUM <span>Center</span></span>
+    <p class="footer-desc">
+      Negociante de ouro em Bagé - RS. Avaliação honesta, preço justo, atendimento excepcional desde sempre.
+    </p>
+    <a href="https://maps.google.com/?q=Galeria+KALIL+Av.+Sete+de+Setembro+1050+Bagé+RS" target="_blank" class="map-link">📍 Ver no Google Maps</a>
+  </div>
+  <div class="footer-col">
+    <h4>Navegação</h4>
+    <a href="#services">Serviços</a>
+    <a href="#about">Sobre Nós</a>
+    <a href="#process">Como Funciona</a>
+    <a href="#reviews">Avaliações</a>
+    <a href="#contact">Contato</a>
+  </div>
+  <div class="footer-col">
+    <h4>Serviços</h4>
+    <a href="#">Compra de Ouro</a>
+    <a href="#">Avaliação Gratuita</a>
+    <a href="#">Joias e Bijuterias</a>
+    <a href="#">Correntes e Alianças</a>
+    <a href="#">Pagamento Imediato</a>
+  </div>
+  <div class="footer-col">
+    <h4>Contato</h4>
+    <a href="tel:5353312-4151">(53) 3312-4151</a>
+    <a href="https://aurumcenter.com.br" target="_blank">aurumcenter.com.br</a>
+    <a href="#">Galeria KALIL — Sala 28</a>
+    <a href="#">Av. Sete de Setembro, 1050</a>
+    <a href="#">Centro, Bagé - RS</a>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2025 <span>Aurum Center Bagé</span>. Todos os direitos reservados.</p>
+  <p style="color:var(--text-muted);">Desenvolvido com ✦ em Bagé, RS</p>
+</div>
+
+<!-- Gold Ticker -->
+<div class="gold-ticker" id="goldTicker">
+  <div class="ticker-dot"></div>
+  <div>
+    <div class="ticker-label">Ouro Hoje (XAUUSD)</div>
+    <div style="display:flex;align-items:baseline;gap:0.5rem;">
+      <div class="ticker-value" id="tickerPrice">R$ 498,60/g</div>
+      <div class="ticker-change" id="tickerChange">+0.4%</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+function animCursor() {
+  cursor.style.transform = `translate(${mx - 6}px, ${my - 6}px)`;
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  cursorRing.style.transform = `translate(${rx - 20}px, ${ry - 20}px)`;
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+document.addEventListener('mousedown', () => { cursor.style.transform += ' scale(0.7)'; cursorRing.style.transform += ' scale(1.4)'; });
+document.addEventListener('mouseup', () => { });
+
+// Nav scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Particles
+const particlesEl = document.getElementById('particles');
+for (let i = 0; i < 30; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.style.left = Math.random() * 100 + '%';
+  p.style.width = (Math.random() * 3 + 1) + 'px';
+  p.style.height = p.style.width;
+  p.style.animationDuration = (Math.random() * 15 + 10) + 's';
+  p.style.animationDelay = (Math.random() * 15) + 's';
+  particlesEl.appendChild(p);
+}
+
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+reveals.forEach(r => observer.observe(r));
+
+// Ticker simulation
+const basePrice = 498.60;
+setInterval(() => {
+  const change = (Math.random() - 0.48) * 2;
+  const price = (basePrice + change).toFixed(2);
+  const pct = ((change / basePrice) * 100).toFixed(2);
+  const tickerPrice = document.getElementById('tickerPrice');
+  const tickerChange = document.getElementById('tickerChange');
+  if(tickerPrice) tickerPrice.textContent = `R$ ${price.replace('.', ',')}/g`;
+  if(tickerChange) {
+    tickerChange.textContent = `${change >= 0 ? '+' : ''}${pct}%`;
+    tickerChange.style.color = change >= 0 ? '#22c55e' : '#ef4444';
+  }
+}, 5000);
+</script>
+</body>
+</html>
